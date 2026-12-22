@@ -16,23 +16,38 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         :root {
-            --primary-blue: #5d78ff;
+            --primary-blue: #405bd6;
+            --button-bg: #405bd6;
             --dark-blue: #1a2b4b;
             --text-gray: #6b7280;
             --bg-light: #f8faff;
             --surface: #ffffff;
             --surface-soft: #f8faff;
             --border: #e5e7eb;
+            --action-bg: #1a2b4b;
+            --action-text: #ffffff;
+            --action-highlight: #b7c5ff;
+            --software-ai: #b35e00;
+            --software-ps: #007c9e;
+            --software-ae: #7c3db2;
             --orbit-speed: 20s; 
         }
 
         :root[data-theme="dark"] {
+            --primary-blue: #a8b8ff;
+            --button-bg: #405bd6;
             --dark-blue: #eef3ff;
-            --text-gray: #aab5ca;
+            --text-gray: #b4bfd2;
             --bg-light: #0d1424;
             --surface: #151e31;
             --surface-soft: #1b263a;
             --border: #2d3a53;
+            --action-bg: #263858;
+            --action-text: #f5f7ff;
+            --action-highlight: #c7d2ff;
+            --software-ai: #ffb547;
+            --software-ps: #4ddcff;
+            --software-ae: #d5a8ff;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
@@ -73,8 +88,8 @@
 
         .logo { font-size: 24px; font-weight: 800; color: var(--dark-blue); letter-spacing: -1px; }
         .nav-links { display: flex; list-style: none; gap: 30px; }
-        .nav-links a { text-decoration: none; color: var(--dark-blue); font-size: 14px; font-weight: 500; opacity: 0.7; transition: 0.3s; cursor: pointer; }
-        .nav-links a:hover { opacity: 1; color: var(--primary-blue); }
+        .nav-links a { text-decoration: none; color: var(--text-gray); font-size: 14px; font-weight: 500; transition: 0.3s; cursor: pointer; }
+        .nav-links a:hover { color: var(--primary-blue); }
         .header-actions { display: flex; align-items: center; gap: 12px; }
         .theme-toggle, .menu-toggle {
             width: 44px;
@@ -95,8 +110,8 @@
         :root[data-theme="dark"] .theme-toggle .fa-moon { display: none; }
         :root[data-theme="dark"] .theme-toggle .fa-sun { display: inline-block; }
         
-        .btn-cv { 
-            background: var(--primary-blue); 
+        .btn-cv {
+            background: var(--button-bg);
             color: white; 
             padding: 12px 28px; 
             border-radius: 50px; 
@@ -121,20 +136,20 @@
         .hero-text p { color: var(--text-gray); max-width: 500px; line-height: 1.8; margin-bottom: 35px; font-size: 15px; }
 
         .hero-actions { display: flex; align-items: center; gap: 30px; }
-        .btn-about { background: var(--dark-blue); color: white; padding: 15px 35px; border-radius: 50px; text-decoration: none; font-weight: 600; cursor: pointer; border: none; transition: 0.3s; }
+        .btn-about { background: var(--action-bg); color: var(--action-text); padding: 15px 35px; border-radius: 50px; text-decoration: none; font-weight: 600; cursor: pointer; border: none; transition: 0.3s; }
         .btn-about:hover { transform: scale(1.05); }
 
         .socials { display: flex; gap: 20px; }
-        .socials a { color: var(--dark-blue); font-size: 20px; transition: 0.3s; text-decoration: none; opacity: 0.6; }
-        .socials a:hover { opacity: 1; color: var(--primary-blue); transform: translateY(-5px); }
+        .socials a { color: var(--text-gray); font-size: 20px; transition: 0.3s; text-decoration: none; }
+        .socials a:hover { color: var(--primary-blue); transform: translateY(-5px); }
 
         .hero-image-container { flex: 1; display: flex; justify-content: center; align-items: center; position: relative; height: 550px; }
         .center-profile-img { position: absolute; width: 340px; height: 340px; object-fit: cover; border-radius: 50%; z-index: 5; top: 50%; left: 50%; transform: translate(-50%, -50%); border: 8px solid var(--surface); box-shadow: 0 20px 40px rgba(0,0,0,0.18); }
         .orbit-track { position: absolute; width: 480px; height: 480px; border-radius: 50%; border: 1px dashed rgba(93, 120, 255, 0.2); animation: spin var(--orbit-speed) linear infinite; top: 50%; left: 50%; margin-top: -240px; margin-left: -240px; }
         .software-icon { position: absolute; width: 65px; height: 65px; background: var(--surface); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 22px; box-shadow: 0 10px 25px rgba(0,0,0,0.12); animation: counter-spin var(--orbit-speed) linear infinite; }
-        .ai { top: -32px; left: calc(50% - 32px); color: #ff9a00; border-bottom: 4px solid #ff9a00; }
-        .ps { bottom: 60px; right: -20px; color: #00c8ff; border-bottom: 4px solid #00c8ff; }
-        .ae { bottom: 60px; left: -20px; color: #cf96fd; border-bottom: 4px solid #cf96fd; }
+        .ai { top: -32px; left: calc(50% - 32px); color: var(--software-ai); border-bottom: 4px solid var(--software-ai); }
+        .ps { bottom: 60px; right: -20px; color: var(--software-ps); border-bottom: 4px solid var(--software-ps); }
+        .ae { bottom: 60px; left: -20px; color: var(--software-ae); border-bottom: 4px solid var(--software-ae); }
 
         @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
         @keyframes counter-spin { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
@@ -151,15 +166,16 @@
         .project-card p { font-size: 14px; color: var(--text-gray); line-height: 1.6; }
         .tools-box { margin-top: 15px; font-size: 12px; font-weight: 700; color: var(--primary-blue); text-transform: uppercase; }
 
-        .role-section { background: var(--dark-blue); color: white; padding: 20px; border-radius: 15px; margin-top: 30px; }
+        .role-section { background: var(--action-bg); color: var(--action-text); padding: 20px; border-radius: 15px; margin-top: 30px; }
         
         /* CONTACT SPECIFIC STYLES */
         .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 20px; }
         .contact-form { background: var(--surface-soft); padding: 25px; border-radius: 15px; }
         .contact-form input, .contact-form textarea { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid var(--border); border-radius: 8px; outline: none; font-family: inherit; background: var(--surface); color: var(--dark-blue); }
         .contact-form input:focus, .contact-form textarea:focus { border-color: var(--primary-blue); box-shadow: 0 0 0 3px rgba(93, 120, 255, 0.15); }
-        .btn-send { background: var(--primary-blue); color: white; border: none; padding: 12px; border-radius: 50px; cursor: pointer; font-weight: 700; width: 100%; transition: 0.3s; }
-        .btn-send:hover { background: var(--dark-blue); }
+        .btn-send { background: var(--button-bg); color: #ffffff; border: none; padding: 12px; border-radius: 50px; cursor: pointer; font-weight: 700; width: 100%; transition: 0.3s; }
+        .btn-send:hover { background: var(--action-bg); color: var(--action-text); }
+        .role-section .skills { color: var(--action-highlight); }
 
         @media (max-width: 980px) {
             header { padding: 24px 36px; }
@@ -319,8 +335,8 @@
 
         <div class="role-section">
             <h3 style="margin-bottom:5px;">My Role: Graphic Designer</h3>
-            <p style="font-size:14px; opacity:0.9;">Concept development, visual design, layout, and presentation.</p>
-            <p style="font-size:12px; margin-top:10px; font-weight:700; color: #5d78ff;">SKILLS: Branding, UI Design, Color Theory, Creative Strategy</p>
+            <p style="font-size:14px;">Concept development, visual design, layout, and presentation.</p>
+            <p class="skills" style="font-size:12px; margin-top:10px; font-weight:700;">SKILLS: Branding, UI Design, Color Theory, Creative Strategy</p>
         </div>
 
         <button class="btn-send" style="width:auto; padding:12px 35px; margin-top:25px;" onclick="openModal('contactModal')">Work With Me</button>
